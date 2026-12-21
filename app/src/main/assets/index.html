@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUXILIO VIP</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000;font-family:system-ui,sans-serif;color:#fff}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at 20px 30px,#8cc8ff 0 .7px,rgba(37,130,255,.55) 1.4px,transparent 3.5px),radial-gradient(circle at 90px 110px,#8cc8ff 0 .6px,rgba(37,130,255,.5) 1.1px,transparent 3px),radial-gradient(circle at 60px 180px,#bfe0ff 0 .8px,rgba(37,130,255,.55) 1.7px,transparent 4px);background-size:130px 170px,170px 230px,230px 290px;animation:brillo 3s ease-in-out infinite alternate}
+@keyframes brillo{from{opacity:.35}to{opacity:1}}
+.wrap{position:relative;max-width:440px;margin:0 auto;padding:16px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.card{zoom:.6;width:100%;max-width:380px;margin:0 auto;padding:0 6px;text-align:center}
+.lock{width:112px;height:112px;margin:0 auto 32px;border-radius:50%;border:3px solid #0b1f66;overflow:hidden}
+.lock img{width:100%;height:100%;object-fit:cover}
+h1{margin:0 0 14px;font-size:34px}
+.txt{margin:0 0 28px;color:#c9c8d6;font-size:18px;line-height:1.45}
+.campo{position:relative;margin-bottom:20px}
+.campo input{width:100%;height:68px;padding:0 60px 0 22px;border-radius:22px;border:1.5px solid #cfcbe0;font-size:20px}
+.campo input:focus{outline:2px solid #0b1f66}
+.ojo{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;color:#8d8aa3}
+.ok{width:100%;height:66px;border:0;border-radius:22px;background:#0b1f66;color:#fff;font-weight:700;font-size:22px}
+[hidden]{display:none!important}
+#arriba,#panel{width:100%;max-width:260px;margin:0 auto;border:1px solid #0b1f66;border-radius:22px;background:#0a0a12;color:#fff}
+#arriba{height:48px;margin-bottom:12px;font-weight:700;font-size:17px}
+#panel{min-height:300px;padding:32px 16px 2px}
+#panel label{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:15px}
+#panel label input{-webkit-appearance:none;position:relative;width:38px;height:22px;margin:0;border-radius:20px;background:#3b3a4d}
+#panel label input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+#panel label input:checked{background:#0b1f66}
+#panel label input:checked::after{left:19px}
+.fila{display:flex;justify-content:space-between;align-items:center;width:100%;height:44px;margin:10px 0;padding:0 14px;border:1px solid #0b1f66;border-radius:12px;background:#12121f;color:#fff;font-size:15px}
+#barra{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;display:flex;flex-direction:column;border:1px solid #0b1f66;border-radius:12px;overflow:hidden;box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}
+#barra button{height:38px;border:0;background:#12121f;color:#fff;font-size:14px}
+#barra button.sel{background:#0b1f66}
+#fovbarra input{width:100%;margin:0 0 10px;accent-color:#2563eb}
+#iniciar{display:block;margin:6px 0 14px;padding:12px;border-radius:12px;background:#7f0d1d;color:#fff;text-align:center;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
+<div class="lock"><img src="foto.jpg" alt=""></div>
+<h1>AUXILIO VIP</h1>
+<p class="txt">Este Auxilio es exclusivo. Introduce la contraseña para desbloquearlo.</p>
+<div class="campo">
+<input id="pass" type="password" placeholder="Contraseña de acceso">
+<button class="ojo" id="ojo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="raya" d="M20 4 4 20"/></svg></button>
+</div>
+<button class="ok">Desbloquear</button>
+</main>
+<button id="arriba" hidden>@Auxilio VIP</button>
+<section id="panel" hidden>
+<label>Mejor estabilidad<input type="checkbox"></label>
+<label>Mejorar precisión<input type="checkbox"></label>
+<label>Mayor sensibilidad<input type="checkbox"></label>
+<button class="fila" id="abrir"><span id="valor"></span><span>&gt;</span></button>
+<div id="barra" hidden><button>2%</button><button>25%</button><button>50%</button><button>75%</button><button>90%</button></div>
+<button class="fila" id="fov">Fov<span id="num"></span><span>&gt;</span></button>
+<div id="fovbarra" hidden><input type="range" min="0" max="360" value="0"></div>
+<a id="iniciar" href="intent:freefire">INICIAR</a>
+</section>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var p=$('pass'),ok=document.querySelector('.ok'),b=$('barra'),espera;
+ok.onclick=function(){clearTimeout(espera);if(p.value==='03'){document.querySelector('.card').hidden=true;$('panel').hidden=false;$('arriba').hidden=false}else{ok.textContent='Contraseña incorrecta';espera=setTimeout(function(){ok.textContent='Desbloquear'},60000)}};
+$('ojo').onclick=function(){var v=p.type==='password';p.type=v?'text':'password';$('raya').style.display=v?'none':''};
+$('abrir').onclick=function(){b.hidden=false};
+b.onclick=function(e){if(e.target.tagName!=='BUTTON')return;[].forEach.call(b.children,function(x){x.className=x===e.target?'sel':''});$('valor').textContent=e.target.textContent;b.hidden=true};
+$('fov').onclick=function(){$('fovbarra').hidden=!$('fovbarra').hidden};
+$('fovbarra').oninput=function(e){$('num').textContent=e.target.value};
+</script>
+</body>
+</html>
